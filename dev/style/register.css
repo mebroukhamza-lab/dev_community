@@ -1,0 +1,325 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================================================
+   Dev Kit — register.html
+   Terminal-inspired dark theme
+   ========================================================= */
+
+:root {
+  --bg-void: #0A0C10;
+  --bg-panel: #12151C;
+  --bg-panel-alt: #171B24;
+  --bg-field: #0E1117;
+
+  --accent-mint: #63E6BE;
+  --accent-mint-dim: rgba(99, 230, 190, 0.14);
+  --accent-amber: #FFB454;
+  --accent-red: #FF6B6B;
+
+  --text-hi: #E8ECF1;
+  --text-lo: #7C8798;
+  --text-faint: #4C5566;
+
+  --border-soft: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+  background:
+    radial-gradient(ellipse 800px 500px at 85% 0%, rgba(99, 230, 190, 0.08), transparent 60%),
+    var(--bg-void);
+  color: var(--text-hi);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------- Page shell (terminal window) ---------------- */
+
+.register-page {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 64px var(--space-6) var(--space-6);
+}
+
+.register-page::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  left: 28px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #FF5F56;
+  box-shadow: 20px 0 0 #FFBD2E, 40px 0 0 var(--accent-mint);
+}
+
+.register-welcome {
+  margin: 0 0 var(--space-6);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--accent-mint);
+}
+
+.register-welcome::before {
+  content: '// ';
+  color: var(--text-faint);
+}
+
+/* ---------------- Form sections ---------------- */
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.register-basic,
+.register-row,
+.user.id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--bg-panel-alt);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+}
+
+.register-basic::first-line,
+.user.id::first-line {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+}
+
+.register-basic {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.register-basic label,
+.register-row label,
+.user.id label,
+.register-email label,
+.register-password label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-lo);
+  margin-bottom: var(--space-1);
+}
+
+.register-basic input[type="text"] {
+  width: 100%;
+}
+
+/* ---------------- Inputs (shared look) ---------------- */
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+input[type="password"],
+select.user-role {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-field);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-hi);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+select.user-role:focus {
+  border-color: var(--accent-mint);
+  box-shadow: 0 0 0 4px var(--accent-mint-dim);
+}
+
+input::placeholder {
+  color: var(--text-faint);
+}
+
+/* ---------------- Row: gender / age / date / role ---------------- */
+
+.register-row {
+  align-items: center;
+}
+
+.register-row input[type="radio"] {
+  accent-color: var(--accent-mint);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.register-row label[for="m"],
+.register-row label[for="f"] {
+  margin: 0 var(--space-3) 0 0;
+  font-family: var(--font-body);
+  color: var(--text-hi);
+  cursor: pointer;
+}
+
+.register-row label#age {
+  margin: 0 0 0 var(--space-2);
+}
+
+.register-row input#age {
+  width: 90px;
+}
+
+.register-row input#date {
+  width: 170px;
+  color-scheme: dark;
+}
+
+select.user-role {
+  appearance: none;
+  min-width: 200px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--accent-mint) 50%),
+                     linear-gradient(135deg, var(--accent-mint) 50%, transparent 50%);
+  background-position: calc(100% - 20px) center, calc(100% - 15px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: var(--space-7);
+  cursor: pointer;
+}
+
+select.user-role optgroup {
+  font-family: var(--font-mono);
+  font-style: normal;
+  color: var(--accent-mint);
+  background: var(--bg-field);
+}
+
+select.user-role option {
+  color: var(--text-hi);
+  background: var(--bg-field);
+}
+
+/* ---------------- Email / password rows ---------------- */
+
+.register-email,
+.register-password {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1 1 200px;
+}
+
+/* ---------------- Buttons ---------------- */
+
+.register-submit {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: flex-end;
+  padding-top: var(--space-2);
+}
+
+.register-submit input[type="submit"],
+.register-submit input[type="reset"] {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  border: 1px solid var(--accent-mint);
+}
+
+.register-submit input[type="submit"] {
+  background: var(--accent-mint);
+  color: var(--bg-void);
+}
+
+.register-submit input[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(99, 230, 190, 0.3);
+}
+
+.register-submit input[type="reset"] {
+  background: transparent;
+  color: var(--text-lo);
+  border-color: var(--border-strong);
+}
+
+.register-submit input[type="reset"]:hover {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+.register-submit input[type="submit"]::before { content: '[ '; }
+.register-submit input[type="submit"]::after { content: ' ]'; }
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 560px) {
+  .register-page {
+    padding: 56px var(--space-4) var(--space-5);
+  }
+
+  .register-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .register-row input#age,
+  .register-row input#date,
+  select.user-role {
+    width: 100%;
+  }
+
+  .register-submit {
+    flex-direction: column-reverse;
+  }
+
+  .register-submit input {
+    width: 100%;
+    text-align: center;
+  }
+}

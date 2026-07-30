@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> register</title>
+    <link rel="stylesheet" href="../style/register.css">
+    <script src="../script/register.js"></script>
+</head>
+<body>
+    
+   <div class="register-page">
+     
+      <p class="register-welcome"> Welcome Coder, join our community :) </p>
+    
+     <form method="post" class="register-form">
+     
+    <div class="register-basic">
+       
+      <label for="last name"> Last Name </label>
+      <input type="text" required name="last name" autofocus id="last name">
+      <label for="first name"> First Name </label>
+      <input type="text" required name="first name" id="first name">
+      </div>
+
+
+      <div class="register-row">
+      <input type="radio" name="gender" id="m">
+      <label for="m"> Male </label>
+      <input type="radio" name="gender" id="f">
+      <label for="f"> Female </label>
+      <label id="age"> Age </label>
+      <input type="number" min="1" max="100" name="age" id="age">
+      <label for="date"> Date </label>
+      <input type="date" name="date" id="date"> 
+      <label for="role"> Role </label>
+      <select name="role" id="role" class="user-role">
+        <optgroup label="Professional">
+           <option value="2">Front-End developer</option>
+           <option value="3">Back-End developer</option>
+           <option value="4">Full-Stack developer</option>
+           <option value="5">IT consultant</option>
+        </optgroup>
+        <optgroup label="Curious">
+           <option value="1">IT Student</option>
+           <option value="6">IT Professor</option>
+           <option value="7" selected>IT Learner</option>
+           <option value="8"> Other </option>
+        </optgroup>
+      </select>
+      </div>
+      
+      
+     
+     
+     
+   <div class="user id">
+      
+        
+      <div class="register-email">  
+       <label for="email"> User Email </label>
+       <input type="email" required name="email" id="email">
+      
+      </div>
+
+
+      <div class="register-password">
+       <label for="password"> Enter a new Password </label>
+       <input type="password" required placeholder="enter a strong password" minlength="8"  maxlength="10" id="password">
+       <label for="confirmation"> Re-enter Password</label>
+       <input id="confirmation" type="password" required name="password" minlength="8" maxlength="10" >
+      </div>
+      
+
+      <div class="register-submit">
+       <input type="submit" value="Register">
+       <input type="reset" value="Reset">
+      </div>
+   
+
+      </form>
+   </div>
+</body>
+</html>

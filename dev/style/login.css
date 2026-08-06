@@ -193,3 +193,8 @@ body {
     padding: 52px var(--space-4) var(--space-5);
   }
 }
+.active {
+    color: #00bfff;
+    font-weight: bold;
+    border-bottom: 2px solid #00bfff;
+}

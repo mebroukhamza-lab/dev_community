@@ -6,7 +6,7 @@ A static website for a developer community: learning paths for each area of web 
 
 | Page | File | What it does |
 | --- | --- | --- |
-| Home | `dev/structure/index.html` | Topic search, resource links, CV upload, About section |
+| Home | `dev/structure/index.html` | Topic search, resource links, CV upload, How it works, About, Roadmap |
 | Front-End | `dev/structure/front.html` | What front-end is, core tools, where to learn |
 | Back-End | `dev/structure/back.html` | Same, for back-end |
 | Data Base | `dev/structure/data.html` | Same, for databases |
@@ -45,4 +45,3 @@ The CV upload on the home page checks the file (max 5 MB) but does not send it a
 
 - Back-end (for example Node.js + Express) with a real database for accounts and CV uploads
 - Member profiles and a list of community members
-- Add the `media/` folder (audio and video used on the home page) to the repo

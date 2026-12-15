@@ -1,10 +1,3 @@
-// window.onload = function () {
-//   window.alert("test JS");
-//   //   document.write("Hello");
-//   console.log("yooooooooooooooo");
-//   console.error("nah man");
-// }; j
-
 // Wait until the page is fully loaded
 document.addEventListener("DOMContentLoaded", () => {
   // ===============================
@@ -13,42 +6,73 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("Welcome to Developers Online Community!");
 
   // ===============================
-  // Blinking cursor
+  // Logged-in member vs guest
   // ===============================
-  const cursor = document.querySelector(".cursor");
+  const session = DevKitAuth.current();
+  if (session) {
+    document.querySelectorAll(".guest-only").forEach((el) => (el.hidden = true));
+    document.querySelectorAll(".member-only").forEach((el) => (el.hidden = false));
+    document.querySelector(".member-name").textContent = `Hi, ${session.firstName}`;
+  }
 
-  // setInterval(() => {
-  //   cursor.style.visibility =
-  //     cursor.style.visibility === "hidden" ? "visible" : "hidden";
-  // }, 500);
+  document.getElementById("logout").addEventListener("click", (event) => {
+    event.preventDefault();
+    DevKitAuth.logout();
+    window.location.reload();
+  });
+
+  const count = DevKitAuth.memberCount();
+  document.querySelector(".member-count").textContent =
+    count > 0
+      ? `${count} member${count === 1 ? "" : "s"} registered on this device.`
+      : "Be the first to join — register in under a minute.";
 
   // ===============================
   // Search topics
   // ===============================
   const search = document.getElementById("search");
   const cards = document.querySelectorAll(".topic-card");
+  const noResults = document.querySelector(".no-results");
 
-  search.addEventListener("keyup", () => {
-    const value = search.value.toLowerCase();
+  search.addEventListener("input", () => {
+    const value = search.value.trim().toLowerCase();
+    let shown = 0;
 
     cards.forEach((card) => {
-      if (card.textContent.toLowerCase().includes(value)) {
-        card.style.display = "block";
-      } else {
-        card.style.display = "none";
-      }
+      const match = card.textContent.toLowerCase().includes(value);
+      card.style.display = match ? "" : "none";
+      if (match) shown++;
     });
+
+    noResults.hidden = shown > 0;
+  });
+
+  // Pressing Enter opens the first matching topic
+  search.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    const first = [...cards].find((card) => card.style.display !== "none");
+    if (first) window.location.href = first.querySelector("a").href;
   });
 
   // ===============================
-  // File upload
+  // CV upload (no server yet: we only check the file)
   // ===============================
   const upload = document.getElementById("collab");
+  const MAX_MB = 5;
 
   upload.addEventListener("change", () => {
-    if (upload.files.length > 0) {
-      alert("CV uploaded successfully!\nFile: " + upload.files[0].name);
+    const file = upload.files[0];
+    if (!file) return;
+
+    if (file.size > MAX_MB * 1024 * 1024) {
+      alert(`"${file.name}" is too big (max ${MAX_MB} MB).`);
+      upload.value = "";
+      return;
     }
+    alert(
+      `CV selected: ${file.name}\n` +
+        "Uploads are not online yet — please send it to us with the Contact us link."
+    );
   });
 
   // ===============================
@@ -59,28 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
   navItems.forEach((item) => {
     item.addEventListener("click", () => {
       navItems.forEach((li) => li.classList.remove("active"));
-
       item.classList.add("active");
-    });
-  });
-
-  // ===============================
-  // Topic cards
-  // ===============================
-  cards.forEach((card) => {
-    card.style.cursor = "pointer";
-
-    card.addEventListener("click", () => {
-      alert("You selected: " + card.textContent);
-    });
-
-    card.addEventListener("mouseenter", () => {
-      card.style.transform = "scale(1.05)";
-      card.style.transition = "0.3s";
-    });
-
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "scale(1)";
     });
   });
 
@@ -89,8 +92,4 @@ document.addEventListener("DOMContentLoaded", () => {
   // ===============================
   const footer = document.querySelector(".site-footer h3");
   footer.innerHTML = `Coders Online Community &copy; ${new Date().getFullYear()}`;
-  setInterval(() => {
-    footer.style.visibility =
-      footer.style.visibility === "hidden" ? "visible" : "hidden";
-  }, 600);
 });

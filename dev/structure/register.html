@@ -3,36 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> register</title>
+    <title>Register - Dev Kit</title>
     <link rel="stylesheet" href="../style/register.css">
-    <script src="../script/register.js"></script>
+    <script src="../script/auth.js" defer></script>
+    <script src="../script/register.js" defer></script>
 </head>
 <body>
-    
+
    <div class="register-page">
-     
+
       <p class="register-welcome"> Welcome Coder, join our community :) </p>
-    
-     <form method="post" class="register-form">
-     
+
+     <form method="post" class="register-form" novalidate>
+
     <div class="register-basic">
-       
-      <label for="last name"> Last Name </label>
-      <input type="text" required name="last name" autofocus id="last name">
-      <label for="first name"> First Name </label>
-      <input type="text" required name="first name" id="first name">
-      </div>
+      <label for="lastName"> Last Name </label>
+      <input type="text" required name="lastName" autofocus id="lastName" autocomplete="family-name">
+      <label for="firstName"> First Name </label>
+      <input type="text" required name="firstName" id="firstName" autocomplete="given-name">
+    </div>
 
 
       <div class="register-row">
-      <input type="radio" name="gender" id="m">
+      <input type="radio" name="gender" id="m" value="male">
       <label for="m"> Male </label>
-      <input type="radio" name="gender" id="f">
+      <input type="radio" name="gender" id="f" value="female">
       <label for="f"> Female </label>
-      <label id="age"> Age </label>
+      <label for="age" id="age-label"> Age </label>
       <input type="number" min="1" max="100" name="age" id="age">
       <label for="date"> Date </label>
-      <input type="date" name="date" id="date"> 
+      <input type="date" name="date" id="date">
       <label for="role"> Role </label>
       <select name="role" id="role" class="user-role">
         <optgroup label="Professional">
@@ -49,34 +49,33 @@
         </optgroup>
       </select>
       </div>
-      
-      
-     
-     
-     
+
+
    <div class="user id">
-      
-        
-      <div class="register-email">  
+
+      <div class="register-email">
        <label for="email"> User Email </label>
-       <input type="email" required name="email" id="email">
-      
+       <input type="email" required name="email" id="email" autocomplete="email">
       </div>
 
 
       <div class="register-password">
        <label for="password"> Enter a new Password </label>
-       <input type="password" required placeholder="enter a strong password" minlength="8"  maxlength="10" id="password">
+       <input type="password" required placeholder="at least 8 characters" minlength="8" maxlength="64" id="password" autocomplete="new-password">
        <label for="confirmation"> Re-enter Password</label>
-       <input id="confirmation" type="password" required name="password" minlength="8" maxlength="10" >
+       <input id="confirmation" type="password" required minlength="8" maxlength="64" autocomplete="new-password">
       </div>
-      
+
+   </div>
+
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
 
       <div class="register-submit">
        <input type="submit" value="Register">
        <input type="reset" value="Reset">
       </div>
-   
+
+      <p class="form-switch">Already a member? <a href="login.html">Log in</a></p>
 
       </form>
    </div>

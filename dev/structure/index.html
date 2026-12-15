@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Developers online community - Dev Kit</title>
    <link rel="stylesheet" href="../style/style.css">
-   <script src="../script/index.js"></script>
+   <script src="../script/auth.js" defer></script>
+   <script src="../script/index.js" defer></script>
 </head>
 <body>
 <div class="page">
@@ -19,12 +20,14 @@
             
         <nav class="nav-links">
            <ul>
-                <li> Home </li>
-                <li> About </li>
-                <li> Services </li>
-                <li> <a href="register.html" title="join us" target="_blank">  Register </a></li>
-                <li><a href="login.html" title="welcome back" target="_blank"> Log in </a> </li>
-                <li> <a href="mailto:mebroukhamza.works@gmail.com"> Contact us </a> </li> 
+                <li> <a href="index.html"> Home </a></li>
+                <li> <a href="#about"> About </a></li>
+                <li> <a href="#topics"> Services </a></li>
+                <li class="guest-only"> <a href="register.html" title="join us"> Register </a></li>
+                <li class="guest-only"><a href="login.html" title="welcome back"> Log in </a> </li>
+                <li class="member-only" hidden> <span class="member-name"></span> </li>
+                <li class="member-only" hidden> <a href="#" id="logout"> Log out </a></li>
+                <li> <a href="mailto:mebroukhamza.works@gmail.com"> Contact us </a> </li>
             </ul>
         </nav>                               
        
@@ -45,12 +48,12 @@
         </nav>
            
             
-        <section class="topic-grid">
+        <section class="topic-grid" id="topics">
        
-            <section class="topic-card"> <a href="front.html" target="_blank">Front end </a> </section>
-            <section class="topic-card"><a href="back.html" target="_blank"> Back end    </a>  </section>
-            <section class="topic-card"><a href="data.html" target="_blank">   Data Base   </a> </section>
-            <section class="topic-card"> <a href="full.html" target="_blank">  Full stack </a> </section> <hr>
+            <section class="topic-card"> <a href="front.html">Front end</a> </section>
+            <section class="topic-card"><a href="back.html">Back end</a>  </section>
+            <section class="topic-card"><a href="data.html">Data Base</a> </section>
+            <section class="topic-card"> <a href="full.html">Full stack</a> </section> <p class="no-results" hidden>No topic matches your search.</p> <hr>
         
         </section>
             
@@ -84,6 +87,12 @@
             
            </div> 
              
+
+          <section class="about" id="about">
+            <h2>About Dev Kit</h2>
+            <p>Dev Kit is an online community for developers at every level, from students writing their first line of HTML to professionals shipping full-stack apps. Pick a topic, follow the learning links, practice on the problem-solving sites above, and grow with other coders.</p>
+            <p class="member-count"></p>
+          </section>
 
           <div class="timeline">
             <aside class="year-badge"> 2026 </aside> 

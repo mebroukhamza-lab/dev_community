@@ -477,6 +477,70 @@ video.media-item {
   color: var(--text-lo);
 }
 
+/* ---------------- Additions: nav state, cards, about ---------------- */
+
+.nav-links li.active a {
+  color: var(--accent-mint);
+  border-color: rgba(99, 230, 190, 0.35);
+}
+
+.member-name {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-mint);
+}
+
+/* The whole card is clickable, not only its text */
+.topic-card a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topic-card a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.topic-card:hover { cursor: pointer; }
+
+.no-results {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-lo);
+}
+
+.about {
+  padding: var(--space-6);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+}
+
+.about h2 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+}
+
+.about h2::before { content: '// '; color: var(--text-faint); }
+
+.about p {
+  margin: 0 0 var(--space-3);
+  color: var(--text-lo);
+  max-width: 70ch;
+}
+
+.about .member-count {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-amber);
+}
+
 /* ---------------- Responsive ---------------- */
 
 @media (max-width: 768px) {

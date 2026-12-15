@@ -3,9 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Dev Community - Data Base</title>
+    <link rel="stylesheet" href="../style/topic.css">
 </head>
 <body>
-    
+    <nav class="topic-top">
+        <a href="index.html" class="back">Dev Kit</a>
+        <a href="full.html">Next: Full Stack →</a>
+    </nav>
+
+    <main class="topic-main">
+        <section>
+            <h1 class="site-header">Data Base</h1>
+            <p class="description">A database is the memory of an application. Every user account, every message, every product and every order has to be stored somewhere safe so it is still there tomorrow, and that place is the database. The back-end talks to it constantly: it saves new data, looks up existing data, updates it and deletes it (often called CRUD: create, read, update, delete). There are two big families. Relational databases such as MySQL, PostgreSQL and SQLite store data in tables with rows and columns, linked by relations, and you query them with a language called SQL. NoSQL databases such as MongoDB or Redis store data in more flexible shapes, like documents or key–value pairs, which suits some apps better. Working with databases means designing a clean structure (the schema), writing efficient queries, adding indexes so searches stay fast, making backups, and protecting the data from mistakes and attackers. A well-designed database makes the whole application faster and more reliable.</p>
+        </section>
+
+        <section>
+            <h2>Core tools</h2>
+            <ul class="tools">
+                <li><strong>SQL</strong><span>The language to query and change relational data.</span></li>
+                <li><strong>MySQL / PostgreSQL</strong><span>The most common relational databases.</span></li>
+                <li><strong>SQLite</strong><span>A whole database in one file, great for learning.</span></li>
+                <li><strong>MongoDB</strong><span>A document database that stores JSON-like data.</span></li>
+                <li><strong>Data modeling</strong><span>Tables, keys, relations and normalization.</span></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Start learning</h2>
+            <ul class="learn">
+                <li><a href="https://www.w3schools.com/sql/" target="_blank" rel="noopener">W3Schools SQL</a></li>
+                <li><a href="https://sqlbolt.com/" target="_blank" rel="noopener">SQLBolt</a></li>
+                <li><a href="https://www.postgresql.org/docs/current/tutorial.html" target="_blank" rel="noopener">PostgreSQL tutorial</a></li>
+                <li><a href="https://learn.mongodb.com/" target="_blank" rel="noopener">MongoDB University</a></li>
+                <li><a href="https://leetcode.com/problemset/database/" target="_blank" rel="noopener">LeetCode SQL</a></li>
+            </ul>
+        </section>
+
+        <nav class="topic-nav">
+            <a href="back.html">← Back-End</a>
+            <a href="full.html">Full Stack →</a>
+        </nav>
+    </main>
 </body>
 </html>

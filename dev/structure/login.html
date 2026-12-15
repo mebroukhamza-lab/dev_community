@@ -3,35 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>login page</title>
-    <link rel="stylesheet" href="../style/login.css"> 
-    <script src="../script/login.js"></script>
+    <title>Log in - Dev Kit</title>
+    <link rel="stylesheet" href="../style/login.css">
+    <script src="../script/auth.js" defer></script>
+    <script src="../script/login.js" defer></script>
 </head>
 <body>
     <div class="auth-page">
-   
+
     <p class="auth-name">$Dev-Kit login</p>
     <p class="auth-welcome"> Welcome Back Coder! </p>
-     
-    
-    
+
 <form method="post" class="auth-keys">
-     
+
      <div class="auth-email">
        <label for="email"> User Email </label>
-       <input type="email" required name="email" autofocus id="email">
+       <input type="email" required name="email" autofocus id="email" autocomplete="email">
      </div>
-     
+
      <div class="auth-password">
-       <label> Enter Password</label>
-       <input type="password" required name="password">
+       <label for="password"> Enter Password</label>
+       <input type="password" required name="password" id="password" autocomplete="current-password">
     </div>
-      
-       
+
+    <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
     <div class="auth-send">
        <input type="submit" value="Log in">
        <input type="reset" value="Reset">
     </div>
+
+    <p class="form-switch">New here? <a href="register.html">Create an account</a></p>
 </form>
     </div>
 </body>

@@ -1,7 +1,7 @@
 // Community board: list, filter, post, like, reply.
 // All user text is inserted with textContent (via DevKitUI.el), never innerHTML.
 document.addEventListener("DOMContentLoaded", () => {
-  const { el, initials, color, timeAgo } = DevKitUI;
+  const { el, initials, color, timeAgo, authorLink } = DevKitUI;
   const session = DevKitAuth.current();
 
   const list = document.getElementById("posts");
@@ -85,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "div",
       { class: "post-head" },
       avatar(post.author),
-      el("div", { class: "post-meta" }, el("strong", { text: post.author }), el("span", { text: timeAgo(post.created) })),
+      el("div", { class: "post-meta" }, el("strong", {}, authorLink(post.author, post.authorEmail)), el("span", { text: timeAgo(post.created) })),
       el("span", { class: "tag", text: post.topic })
     );
 
@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
           el(
             "div",
             { class: "reply-content" },
-            el("strong", { text: r.author }),
+            el("strong", {}, authorLink(r.author, r.authorEmail)),
             el("span", { text: timeAgo(r.created) }),
             el("p", { text: r.body })
           )
@@ -212,5 +212,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   search.addEventListener("input", render);
   sort.addEventListener("change", render);
+
+  // Links like community.html#post-abc open that post with its replies
+  const target = location.hash.startsWith("#post-") ? location.hash.slice(6) : null;
+  if (target) openReplies.add(target);
   render();
+  if (target) {
+    const node = document.getElementById("post-" + target);
+    if (node) {
+      node.classList.add("highlight");
+      node.scrollIntoView({ block: "center" });
+    }
+  }
 });

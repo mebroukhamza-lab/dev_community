@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Dev Kit</title>
+    <link rel="icon" href="../media/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../style/style.css">
+    <script src="../script/auth.js" defer></script>
+    <script src="../script/posts.js" defer></script>
+    <script src="../script/projects.js" defer></script>
+    <script src="../script/site.js" defer></script>
+    <script src="../script/profile.js" defer></script>
+</head>
+<body>
+<div class="page">
+
+    <header class="site-header">
+        <a href="index.html" class="logo" aria-label="Dev Kit home">
+            <img src="../media/logo.svg" alt="" width="34" height="34">
+            <span class="logo-text"><span>Dev Kit<span class="cursor">_</span></span><small class="logo-sub">Developers online community</small></span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">menu</button>
+
+        <nav class="nav-links" id="main-nav" aria-label="Main">
+           <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#topics">Topics</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="members.html">Members</a></li>
+                <li><a href="mailto:mebroukhamza.works@gmail.com">Contact</a></li>
+                <li class="guest-only"><a href="register.html" class="nav-cta">Join</a></li>
+                <li class="guest-only"><a href="login.html">Log in</a></li>
+                <li class="member-only" hidden><a href="notifications.html" class="inbox-link">Inbox <span class="badge" hidden></span></a></li>
+                <li class="member-only" hidden><a href="profile.html" class="member-name"></a></li>
+                <li class="member-only" hidden><a href="#" id="logout">Log out</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="profile"></div>
+
+        <form class="composer profile-form" id="profile-form" hidden novalidate>
+            <h2 class="section-title form-title">Edit your profile</h2>
+            <div class="field"><label for="pf-first">First name</label><input id="pf-first" name="firstName" maxlength="40" required></div>
+            <div class="field"><label for="pf-last">Last name</label><input id="pf-last" name="lastName" maxlength="40" required></div>
+            <div class="field"><label for="pf-role">Role</label>
+                <select id="pf-role" name="role">
+                    <option>Front-End developer</option><option>Back-End developer</option><option>Full-Stack developer</option><option>IT consultant</option>
+                    <option>IT Student</option><option>IT Professor</option><option>IT Learner</option><option>Other</option>
+                </select>
+            </div>
+            <div class="field"><label for="pf-location">Location</label><input id="pf-location" name="location" maxlength="60" placeholder="City, country"></div>
+            <div class="field field-body"><label for="pf-bio">Bio</label><textarea id="pf-bio" name="bio" rows="3" maxlength="300" placeholder="What are you learning? What do you like to build?"></textarea></div>
+            <div class="field field-body"><label for="pf-skills">Skills (comma separated, up to 12)</label><input id="pf-skills" name="skills" placeholder="HTML, CSS, JavaScript, SQL"></div>
+            <div class="field"><label for="pf-github">GitHub username</label><input id="pf-github" name="github" maxlength="39" placeholder="your-username"></div>
+            <div class="field"><label for="pf-website">Website</label><input id="pf-website" name="website" placeholder="https://…"></div>
+            <div class="composer-actions">
+                <p class="form-message" id="profile-message" role="status" aria-live="polite"></p>
+                <button type="button" class="btn btn-ghost" id="cancel-edit">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save profile</button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><img src="../media/logo.svg" alt="" width="28" height="28"><span class="logo-text">Dev Kit</span></a>
+                <p>An online community where developers learn, build and grow together.</p>
+            </div>
+            <div>
+                <h4>Learn</h4>
+                <ul>
+                    <li><a href="front.html">Front-End</a></li>
+                    <li><a href="back.html">Back-End</a></li>
+                    <li><a href="data.html">Data Base</a></li>
+                    <li><a href="full.html">Full Stack</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Community</h4>
+                <ul>
+                    <li><a href="community.html">Discussion board</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="members.html">Members</a></li>
+                    <li><a href="register.html">Join</a></li>
+                    <li><a href="mailto:mebroukhamza.works@gmail.com">Contact us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Practice</h4>
+                <ul>
+                    <li><a href="https://leetcode.com/" target="_blank" rel="noopener">LeetCode</a></li>
+                    <li><a href="https://www.hackerrank.com/" target="_blank" rel="noopener">HackerRank</a></li>
+                    <li><a href="https://www.codewars.com/" target="_blank" rel="noopener">Codewars</a></li>
+                    <li><a href="https://www.topcoder.com/" target="_blank" rel="noopener">Topcoder</a></li>
+                </ul>
+            </div>
+        </div>
+        <h3>Coders Online Community &copy; <span class="year"></span></h3>
+    </footer>
+</div>
+</body>
+</html>

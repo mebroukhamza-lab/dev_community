@@ -7,9 +7,19 @@ document.addEventListener("DOMContentLoaded", () => {
   if (session) {
     document.querySelectorAll(".guest-only").forEach((el) => (el.hidden = true));
     document.querySelectorAll(".member-only").forEach((el) => (el.hidden = false));
+    const myId = DevKitAuth.idForEmail(session.email);
     document.querySelectorAll(".member-name").forEach((el) => {
       el.textContent = `Hi, ${session.firstName}`;
+      if (myId && el.tagName === "A") el.href = "profile.html?id=" + encodeURIComponent(myId);
     });
+
+    if (typeof DevKitInbox !== "undefined") {
+      const unread = DevKitInbox.unreadCount();
+      document.querySelectorAll(".inbox-link .badge").forEach((b) => {
+        b.textContent = unread;
+        b.hidden = unread === 0;
+      });
+    }
   }
 
   const logout = document.getElementById("logout");
@@ -63,6 +73,13 @@ const DevKitUI = {
       const n = Math.floor(s / secs);
       if (n >= 1) return `${n} ${name}${n > 1 ? "s" : ""} ago`;
     }
+  },
+  // Author name that links to the member's profile when they have one
+  authorLink(name, email) {
+    const id = email && DevKitAuth.idForEmail(email);
+    return id
+      ? DevKitUI.el("a", { href: "profile.html?id=" + encodeURIComponent(id), class: "author-link", text: name })
+      : DevKitUI.el("span", { text: name });
   },
   el(tag, attrs = {}, ...children) {
     const node = document.createElement(tag);

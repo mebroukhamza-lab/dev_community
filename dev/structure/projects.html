@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Dev Kit</title>
+    <meta name="description" content="Projects built by Dev Kit community members.">
+    <link rel="icon" href="../media/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../style/style.css">
+    <script src="../script/auth.js" defer></script>
+    <script src="../script/posts.js" defer></script>
+    <script src="../script/projects.js" defer></script>
+    <script src="../script/site.js" defer></script>
+    <script src="../script/projects-page.js" defer></script>
+</head>
+<body>
+<div class="page">
+
+    <header class="site-header">
+        <a href="index.html" class="logo" aria-label="Dev Kit home">
+            <img src="../media/logo.svg" alt="" width="34" height="34">
+            <span class="logo-text"><span>Dev Kit<span class="cursor">_</span></span><small class="logo-sub">Developers online community</small></span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">menu</button>
+
+        <nav class="nav-links" id="main-nav" aria-label="Main">
+           <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#topics">Topics</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="members.html">Members</a></li>
+                <li><a href="mailto:mebroukhamza.works@gmail.com">Contact</a></li>
+                <li class="guest-only"><a href="register.html" class="nav-cta">Join</a></li>
+                <li class="guest-only"><a href="login.html">Log in</a></li>
+                <li class="member-only" hidden><a href="notifications.html" class="inbox-link">Inbox <span class="badge" hidden></span></a></li>
+                <li class="member-only" hidden><a href="profile.html" class="member-name"></a></li>
+                <li class="member-only" hidden><a href="#" id="logout">Log out</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-intro">
+            <div>
+                <p class="eyebrow">project showcase</p>
+                <h1>Built by the community.</h1>
+                <p>Websites, apps, scripts and experiments made by members. Get inspired, give feedback, and share what you build.</p>
+            </div>
+            <button type="button" class="btn btn-primary member-only" id="share-project" hidden>Share a project</button>
+        </section>
+
+        <p class="notice guest-only"><a href="login.html">Log in</a> or <a href="register.html">join</a> to share your own projects.</p>
+
+        <form class="composer" id="project-form" hidden novalidate>
+            <h2 class="section-title form-title">Share a project</h2>
+            <div class="field"><label for="pj-title">Project name</label><input id="pj-title" name="title" maxlength="80" required placeholder="My portfolio"></div>
+            <div class="field"><label for="pj-tags">Tech (comma separated)</label><input id="pj-tags" name="tags" placeholder="HTML, CSS, JS"></div>
+            <div class="field field-body"><label for="pj-desc">Description</label><textarea id="pj-desc" name="description" rows="3" maxlength="600" required placeholder="What does it do? What did you learn building it?"></textarea></div>
+            <div class="field"><label for="pj-url">Live demo link</label><input id="pj-url" name="url" placeholder="https://…"></div>
+            <div class="field"><label for="pj-repo">Code link</label><input id="pj-repo" name="repo" placeholder="https://github.com/…"></div>
+            <div class="composer-actions">
+                <p class="form-message" id="project-message" role="status" aria-live="polite"></p>
+                <button type="button" class="btn btn-ghost" id="cancel-project">Cancel</button>
+                <button type="submit" class="btn btn-primary">Publish project</button>
+            </div>
+        </form>
+
+        <section>
+            <div class="section-head">
+                <div class="chips" id="tag-filter" aria-label="Filter by technology"></div>
+                <div class="search-bar"><input type="search" id="project-search" placeholder="search projects" aria-label="Search projects"></div>
+            </div>
+            <div id="projects"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><img src="../media/logo.svg" alt="" width="28" height="28"><span class="logo-text">Dev Kit</span></a>
+                <p>An online community where developers learn, build and grow together.</p>
+            </div>
+            <div>
+                <h4>Learn</h4>
+                <ul>
+                    <li><a href="front.html">Front-End</a></li>
+                    <li><a href="back.html">Back-End</a></li>
+                    <li><a href="data.html">Data Base</a></li>
+                    <li><a href="full.html">Full Stack</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Community</h4>
+                <ul>
+                    <li><a href="community.html">Discussion board</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="members.html">Members</a></li>
+                    <li><a href="register.html">Join</a></li>
+                    <li><a href="mailto:mebroukhamza.works@gmail.com">Contact us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Practice</h4>
+                <ul>
+                    <li><a href="https://leetcode.com/" target="_blank" rel="noopener">LeetCode</a></li>
+                    <li><a href="https://www.hackerrank.com/" target="_blank" rel="noopener">HackerRank</a></li>
+                    <li><a href="https://www.codewars.com/" target="_blank" rel="noopener">Codewars</a></li>
+                    <li><a href="https://www.topcoder.com/" target="_blank" rel="noopener">Topcoder</a></li>
+                </ul>
+            </div>
+        </div>
+        <h3>Coders Online Community &copy; <span class="year"></span></h3>
+    </footer>
+</div>
+</body>
+</html>

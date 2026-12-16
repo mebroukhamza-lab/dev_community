@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../style/style.css">
     <script src="../script/auth.js" defer></script>
     <script src="../script/posts.js" defer></script>
+    <script src="../script/projects.js" defer></script>
     <script src="../script/site.js" defer></script>
     <script src="../script/index.js" defer></script>
 </head>
@@ -28,11 +29,13 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="index.html#topics">Topics</a></li>
                 <li><a href="community.html">Community</a></li>
+                <li><a href="projects.html">Projects</a></li>
                 <li><a href="members.html">Members</a></li>
                 <li><a href="mailto:mebroukhamza.works@gmail.com">Contact</a></li>
                 <li class="guest-only"><a href="register.html" class="nav-cta">Join</a></li>
                 <li class="guest-only"><a href="login.html">Log in</a></li>
-                <li class="member-only" hidden><span class="member-name"></span></li>
+                <li class="member-only" hidden><a href="notifications.html" class="inbox-link">Inbox <span class="badge" hidden></span></a></li>
+                <li class="member-only" hidden><a href="profile.html" class="member-name"></a></li>
                 <li class="member-only" hidden><a href="#" id="logout">Log out</a></li>
             </ul>
         </nav>
@@ -53,6 +56,7 @@
                     <li><strong>4</strong><span>learning paths</span></li>
                     <li><strong id="stat-members">0</strong><span>members</span></li>
                     <li><strong id="stat-posts">0</strong><span>discussions</span></li>
+                    <li><strong id="stat-projects">0</strong><span>projects</span></li>
                 </ul>
             </div>
             <img class="hero-art" src="../media/hero.svg" alt="A code editor with community members chatting around it" width="560" height="420">
@@ -116,6 +120,22 @@
             </div>
         </section>
 
+        <section>
+            <h2 class="section-title">Latest from the community</h2>
+            <div class="latest">
+                <div>
+                    <h3>Discussions</h3>
+                    <div class="mini-list" id="latest-posts"></div>
+                    <a href="community.html" class="more">All discussions →</a>
+                </div>
+                <div>
+                    <h3>Projects</h3>
+                    <div class="mini-list" id="latest-projects"></div>
+                    <a href="projects.html" class="more">All projects →</a>
+                </div>
+            </div>
+        </section>
+
         <section class="steps" id="how">
             <h2 class="section-title">How it works</h2>
             <ol class="step-list">
@@ -170,14 +190,14 @@
                     <ul>
                         <li>Launch of the community site</li>
                         <li>Four learning paths with curated resources</li>
-                        <li>Accounts, discussion board and member directory</li>
+                        <li>Accounts, discussion board, profiles and project showcase</li>
                     </ul>
                 </div>
                 <div class="milestone">
                     <span class="year-badge">2027</span>
                     <ul>
                         <li>Real back-end and database for accounts and posts</li>
-                        <li>Member profiles and project showcase</li>
+                        <li>Mentoring: pair beginners with experienced members</li>
                         <li>Online CV upload for recruiting</li>
                     </ul>
                 </div>
@@ -210,6 +230,7 @@
                 <h4>Community</h4>
                 <ul>
                     <li><a href="community.html">Discussion board</a></li>
+                    <li><a href="projects.html">Projects</a></li>
                     <li><a href="members.html">Members</a></li>
                     <li><a href="register.html">Join</a></li>
                     <li><a href="mailto:mebroukhamza.works@gmail.com">Contact us</a></li>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found - Dev Kit</title>
+    <style>
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box;
+               background: radial-gradient(ellipse 700px 400px at 50% 0%, rgba(99,230,190,.08), transparent 60%), #0A0C10;
+               color: #E8ECF1; font-family: 'JetBrains Mono', ui-monospace, monospace; text-align: center; }
+        .box { max-width: 460px; padding: 48px 32px; background: #12151C; border: 1px solid rgba(255,255,255,.08); border-radius: 22px; }
+        h1 { margin: 0 0 8px; font-size: 3.4rem; color: #63E6BE; }
+        p { color: #8A95A6; line-height: 1.6; }
+        code { color: #FFB454; }
+        a { display: inline-block; margin-top: 12px; padding: 12px 24px; border-radius: 8px; background: #63E6BE; color: #0A0C10; font-weight: 600; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>404</h1>
+        <p><code>Error: page not found.</code><br>The page you are looking for moved or never existed.</p>
+        <a id="home" href="/dev_community/dev/structure/index.html">Back to Dev Kit</a>
+    </div>
+    <script>
+        // Works on GitHub Pages (/dev_community/...) and on any other host
+        const base = location.pathname.startsWith("/dev_community/") ? "/dev_community/" : "/";
+        document.getElementById("home").href = base + "dev/structure/index.html";
+    </script>
+</body>
+</html>

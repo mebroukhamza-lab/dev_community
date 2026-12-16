@@ -8,6 +8,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const members = DevKitAuth.memberCount();
   document.getElementById("stat-members").textContent = members;
   document.getElementById("stat-posts").textContent = DevKitPosts.all().length;
+  document.getElementById("stat-projects").textContent = DevKitProjects.all().length;
+
+  // ===============================
+  // Latest activity
+  // ===============================
+  const { el, timeAgo } = DevKitUI;
+  const byDate = (a, b) => new Date(b.created) - new Date(a.created);
+
+  document.getElementById("latest-posts").append(
+    ...DevKitPosts.all().sort(byDate).slice(0, 3).map((p) =>
+      el("a", { class: "mini-item", href: "community.html#post-" + p.id },
+        el("strong", { text: p.title }),
+        el("span", { text: `${p.author} · ${p.topic} · ${timeAgo(p.created)}` })))
+  );
+
+  const projects = DevKitProjects.all().sort(byDate).slice(0, 3);
+  document.getElementById("latest-projects").append(
+    ...(projects.length
+      ? projects.map((p) =>
+          el("a", { class: "mini-item", href: "projects.html#project-" + p.id },
+            el("strong", { text: p.title }),
+            el("span", { text: `${p.author} · ${p.tags.join(", ") || timeAgo(p.created)}` })))
+      : [el("p", { class: "muted", text: "No projects yet — be the first to share one." })])
+  );
 
   document.querySelector(".member-count").textContent =
     members > 0

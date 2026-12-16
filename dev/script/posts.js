@@ -137,3 +137,51 @@ const DevKitPosts = (() => {
 
   return { TOPICS, all, create, reply, toggleLike, remove, countBy };
 })();
+
+// ===============================
+// Inbox: replies from other people on your posts, or on threads you replied to
+// ===============================
+const DevKitInbox = (() => {
+  const seenKey = (email) => "devkit.seen." + email;
+
+  function items() {
+    const user = DevKitAuth.current();
+    if (!user) return [];
+    const out = [];
+    DevKitPosts.all().forEach((post) => {
+      const mine = post.authorEmail === user.email;
+      const joined = post.replies.some((r) => r.authorEmail === user.email);
+      if (!mine && !joined) return;
+      post.replies.forEach((r) => {
+        if (r.authorEmail === user.email) return;
+        out.push({
+          postId: post.id,
+          postTitle: post.title,
+          onMyPost: mine,
+          author: r.author,
+          authorEmail: r.authorEmail,
+          body: r.body,
+          created: r.created,
+        });
+      });
+    });
+    return out.sort((a, b) => new Date(b.created) - new Date(a.created));
+  }
+
+  function lastSeen() {
+    const user = DevKitAuth.current();
+    return user ? localStorage.getItem(seenKey(user.email)) || "1970-01-01T00:00:00.000Z" : null;
+  }
+
+  function unreadCount() {
+    const seen = lastSeen();
+    return seen ? items().filter((i) => i.created > seen).length : 0;
+  }
+
+  function markAllSeen() {
+    const user = DevKitAuth.current();
+    if (user) localStorage.setItem(seenKey(user.email), new Date().toISOString());
+  }
+
+  return { items, lastSeen, unreadCount, markAllSeen };
+})();

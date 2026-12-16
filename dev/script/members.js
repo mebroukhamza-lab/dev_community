@@ -24,10 +24,13 @@ document.addEventListener("DOMContentLoaded", () => {
       "article",
       { class: "member-card" },
       avatar,
-      el("h3", { text: name }),
+      el("h3", {}, el("a", { href: "profile.html?id=" + encodeURIComponent(m.id), class: "card-link", text: name })),
       el("span", { class: "role", text: m.role || "Member" }),
       el("span", { class: "since", text: `Joined ${since} · ${posts} post${posts === 1 ? "" : "s"}` })
     );
+    if (m.skills && m.skills.length) {
+      c.append(el("div", { class: "chips" }, ...m.skills.slice(0, 4).map((s) => el("span", { class: "chip", text: s }))));
+    }
     if (session && session.email === m.email) c.append(el("span", { class: "you", text: "you" }));
     return c;
   }
@@ -36,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const q = search.value.trim().toLowerCase();
     const role = roleFilter.value;
     const shown = members
-      .filter((m) => (!role || m.role === role) && `${m.firstName} ${m.lastName}`.toLowerCase().includes(q))
+      .filter((m) => (!role || m.role === role) && (`${m.firstName} ${m.lastName} ` + (m.skills || []).join(" ")).toLowerCase().includes(q))
       .sort((a, b) => new Date(b.joined) - new Date(a.joined));
 
     grid.replaceChildren();

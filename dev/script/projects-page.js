@@ -1,7 +1,6 @@
 // Project showcase page
-document.addEventListener("DOMContentLoaded", () => {
-  const { el, color, timeAgo, authorLink } = DevKitUI;
-  const session = DevKitAuth.current();
+document.addEventListener("DOMContentLoaded", async () => {
+  const { el, color, timeAgo, authorLink, act } = DevKitUI;
 
   const grid = document.getElementById("projects");
   const search = document.getElementById("project-search");
@@ -9,6 +8,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("project-form");
   const message = document.getElementById("project-message");
   let activeTag = "";
+
+  grid.append(el("p", { class: "muted", text: "Loading projects…" }));
+  try {
+    await DevKitData.ready;
+  } catch {
+    grid.replaceChildren();
+    return;
+  }
+  const session = DevKitAuth.current();
 
   // ---------- Share form ----------
   document.getElementById("share-project").addEventListener("click", () => {
@@ -21,16 +29,19 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    try {
-      const data = Object.fromEntries(new FormData(form));
-      DevKitProjects.create(data);
+    const button = form.querySelector("button[type=submit]");
+    message.textContent = "";
+    act(button, async () => {
+      try {
+        await DevKitProjects.create(Object.fromEntries(new FormData(form)));
+      } catch (err) {
+        message.textContent = err.message;
+        return;
+      }
       form.reset();
       form.hidden = true;
-      message.textContent = "";
       render();
-    } catch (err) {
-      message.textContent = err.message;
-    }
+    });
   });
 
   // ---------- Cards ----------
@@ -45,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function card(p) {
-    const liked = session && p.likes.includes(session.email);
+    const liked = session && p.likes.includes(session.id);
     const like = el("button", {
       type: "button",
       class: "action" + (liked ? " liked" : ""),
@@ -54,25 +65,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     like.addEventListener("click", () => {
       if (!session) return (location.href = "login.html");
-      DevKitProjects.toggleLike(p.id);
-      render();
+      act(like, async () => {
+        await DevKitProjects.toggleLike(p.id);
+        render();
+      });
     });
 
     const links = el("div", { class: "project-links" });
-    if (p.url) links.append(el("a", { href: p.url, target: "_blank", rel: "noopener nofollow", class: "btn btn-primary btn-small", text: "Live demo" }));
-    if (p.repo) links.append(el("a", { href: p.repo, target: "_blank", rel: "noopener nofollow", class: "btn btn-ghost btn-small", text: "Code" }));
+    const live = DevKitAuth.safeUrl(p.url);
+    const code = DevKitAuth.safeUrl(p.repo);
+    if (live) links.append(el("a", { href: live, target: "_blank", rel: "noopener nofollow", class: "btn btn-primary btn-small", text: "Live demo" }));
+    if (code) links.append(el("a", { href: code, target: "_blank", rel: "noopener nofollow", class: "btn btn-ghost btn-small", text: "Code" }));
 
     const foot = el("div", { class: "project-foot" },
-      el("span", { class: "muted" }, "by ", authorLink(p.author, p.authorEmail), " · " + timeAgo(p.created)),
+      el("span", { class: "muted" }, "by ", authorLink(p.author, p.authorId), " · " + timeAgo(p.created)),
       like);
 
-    if (session && session.email === p.authorEmail) {
+    if (session && session.id === p.authorId) {
       const del = el("button", { type: "button", class: "action danger", text: "Delete" });
       del.addEventListener("click", () => {
-        if (confirm("Delete this project?")) {
-          DevKitProjects.remove(p.id);
+        if (!confirm("Delete this project?")) return;
+        act(del, async () => {
+          await DevKitProjects.remove(p.id);
           render();
-        }
+        });
       });
       foot.append(del);
     }
@@ -120,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
   render();
 
   if (location.hash.startsWith("#project-")) {
-    const node = document.getElementById(location.hash.slice(1));
+    const node = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (node) {
       node.classList.add("highlight");
       node.scrollIntoView({ block: "center" });

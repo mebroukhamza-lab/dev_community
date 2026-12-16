@@ -1,16 +1,23 @@
 // Member profile: view anyone's profile, edit your own.
-document.addEventListener("DOMContentLoaded", () => {
-  const { el, initials, color, timeAgo } = DevKitUI;
+document.addEventListener("DOMContentLoaded", async () => {
+  const { el, initials, color, timeAgo, act } = DevKitUI;
   const root = document.getElementById("profile");
   const form = document.getElementById("profile-form");
   const message = document.getElementById("profile-message");
+  const f = form.elements;
 
-  const session = DevKitAuth.current();
+  root.append(el("p", { class: "muted", text: "Loading profile…" }));
+  try {
+    await DevKitData.ready;
+  } catch {
+    root.replaceChildren();
+    return;
+  }
+
   const requested = new URLSearchParams(location.search).get("id");
-  const me = DevKitAuth.me();
 
   function load() {
-    return requested ? DevKitAuth.profile(requested) : me;
+    return requested ? DevKitAuth.profile(requested) : DevKitAuth.me();
   }
 
   function stat(value, label) {
@@ -18,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function render() {
+    const session = DevKitAuth.current();
     const m = load();
     root.replaceChildren();
 
@@ -25,20 +33,20 @@ document.addEventListener("DOMContentLoaded", () => {
       root.append(
         el("div", { class: "empty" },
           el("strong", { text: requested ? "Member not found." : "You are not logged in." }),
-          requested ? "This profile does not exist on this device. " : "Log in to see your profile. ",
-          el("a", { href: requested ? "members.html" : "login.html", text: requested ? "See all members" : "Log in" })
-        )
+          requested ? "This profile does not exist. " : "Log in to see your profile. ",
+          el("a", { href: requested ? "members.html" : "login.html", text: requested ? "See all members" : "Log in" }))
       );
       return;
     }
 
-    const isMe = session && session.email === m.email;
+    const isMe = session && session.id === m.id;
     const name = `${m.firstName} ${m.lastName}`.trim();
     document.title = `${name} - Dev Kit`;
 
-    const posts = DevKitPosts.all().filter((p) => p.authorEmail === m.email);
-    const replies = DevKitPosts.all().reduce((n, p) => n + p.replies.filter((r) => r.authorEmail === m.email).length, 0);
-    const projects = DevKitProjects.byAuthor(m.email);
+    const allPosts = DevKitPosts.all();
+    const posts = allPosts.filter((p) => p.authorId === m.id);
+    const replies = allPosts.reduce((n, p) => n + p.replies.filter((r) => r.authorId === m.id).length, 0);
+    const projects = DevKitProjects.byAuthor(m.id);
     const likes = posts.reduce((n, p) => n + p.likes.length, 0) + projects.reduce((n, p) => n + p.likes.length, 0);
 
     // ---------- Header card ----------
@@ -52,7 +60,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const links = el("div", { class: "profile-links" });
     if (m.github) links.append(el("a", { href: "https://github.com/" + encodeURIComponent(m.github), target: "_blank", rel: "noopener", text: "github/" + m.github }));
-    if (m.website) links.append(el("a", { href: m.website, target: "_blank", rel: "noopener nofollow", text: new URL(m.website).hostname }));
+    const site = DevKitAuth.safeUrl(m.website);
+    if (site) links.append(el("a", { href: site, target: "_blank", rel: "noopener nofollow", text: new URL(site).hostname }));
 
     const head = el("section", { class: "profile-card" },
       avatar,
@@ -61,9 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
         meta,
         el("p", { class: "profile-bio", text: m.bio || (isMe ? "Add a short bio so other members know you." : "No bio yet.") }),
         m.skills && m.skills.length ? el("div", { class: "chips" }, ...m.skills.map((s) => el("span", { class: "chip", text: s }))) : null,
-        links.childNodes.length ? links : null
-      )
-    );
+        links.childNodes.length ? links : null));
 
     if (isMe) {
       const edit = el("button", { type: "button", class: "btn btn-ghost profile-edit", text: "Edit profile" });
@@ -79,7 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const projSection = el("section", { class: "profile-section" }, el("h2", { class: "section-title", text: "Projects" }));
     if (projects.length) {
       projSection.append(el("div", { class: "mini-list" }, ...projects.map((p) =>
-        el("a", { class: "mini-item", href: "projects.html#project-" + p.id },
+        el("a", { class: "mini-item", href: "projects.html#project-" + encodeURIComponent(p.id) },
           el("strong", { text: p.title }), el("span", { text: p.tags.join(" · ") || timeAgo(p.created) })))));
     } else {
       projSection.append(el("p", { class: "muted", text: isMe ? "No projects yet. Share one on the Projects page." : "No projects yet." }));
@@ -90,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const postSection = el("section", { class: "profile-section" }, el("h2", { class: "section-title", text: "Posts" }));
     if (posts.length) {
       postSection.append(el("div", { class: "mini-list" }, ...posts.map((p) =>
-        el("a", { class: "mini-item", href: "community.html#post-" + p.id },
+        el("a", { class: "mini-item", href: "community.html#post-" + encodeURIComponent(p.id) },
           el("strong", { text: p.title }), el("span", { text: `${p.topic} · ${timeAgo(p.created)} · ${p.replies.length} replies` })))));
     } else {
       postSection.append(el("p", { class: "muted", text: "No posts yet." }));
@@ -102,18 +109,18 @@ document.addEventListener("DOMContentLoaded", () => {
   function openForm() {
     const m = DevKitAuth.me();
     if (!m) return;
-    form.elements.firstName.value = m.firstName;
-    form.elements.lastName.value = m.lastName;
-    form.elements.role.value = m.role || "IT Learner";
-    form.elements.location.value = m.location || "";
-    form.elements.bio.value = m.bio || "";
-    form.elements.skills.value = (m.skills || []).join(", ");
-    form.elements.github.value = m.github || "";
-    form.elements.website.value = m.website || "";
+    f.firstName.value = m.firstName;
+    f.lastName.value = m.lastName;
+    f.role.value = m.role || "IT Learner";
+    f.location.value = m.location || "";
+    f.bio.value = m.bio || "";
+    f.skills.value = (m.skills || []).join(", ");
+    f.github.value = m.github || "";
+    f.website.value = m.website || "";
     message.textContent = "";
     form.hidden = false;
     form.scrollIntoView({ behavior: "smooth", block: "start" });
-    form.elements.firstName.focus();
+    f.firstName.focus();
   }
 
   document.getElementById("cancel-edit").addEventListener("click", () => {
@@ -122,16 +129,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    try {
-      const data = Object.fromEntries(new FormData(form));
-      DevKitAuth.updateProfile(data);
+    const button = form.querySelector("button[type=submit]");
+    act(button, async () => {
+      try {
+        await DevKitAuth.updateProfile(Object.fromEntries(new FormData(form)));
+      } catch (err) {
+        message.textContent = err.message;
+        return;
+      }
       form.hidden = true;
       render();
       document.querySelectorAll(".member-name").forEach((n) => (n.textContent = "Hi, " + DevKitAuth.current().firstName));
       window.scrollTo({ top: 0, behavior: "smooth" });
-    } catch (err) {
-      message.textContent = err.message;
-    }
+    });
   });
 
   render();

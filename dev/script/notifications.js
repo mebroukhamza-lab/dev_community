@@ -1,14 +1,20 @@
 // Inbox page: lists replies, highlights the new ones, then marks all as seen.
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const { el, initials, color, timeAgo } = DevKitUI;
   const box = document.getElementById("inbox");
+
+  try {
+    await DevKitData.ready;
+  } catch {
+    return;
+  }
 
   if (!DevKitAuth.current()) {
     box.append(el("div", { class: "empty" }, el("strong", { text: "You are not logged in." }), el("a", { href: "login.html", text: "Log in" }), " to see your notifications."));
     return;
   }
 
-  const seen = DevKitInbox.lastSeen();
+  const seen = new Date(DevKitInbox.lastSeen());
   const items = DevKitInbox.items();
 
   if (!items.length) {
@@ -19,9 +25,9 @@ document.addEventListener("DOMContentLoaded", () => {
     items.forEach((n) => {
       const avatar = el("span", { class: "avatar", "aria-hidden": "true", text: initials(n.author) });
       avatar.style.background = color(n.author);
-      const isNew = n.created > seen;
+      const isNew = new Date(n.created) > seen;
       list.append(
-        el("a", { class: "inbox-item" + (isNew ? " unread" : ""), href: "community.html#post-" + n.postId },
+        el("a", { class: "inbox-item" + (isNew ? " unread" : ""), href: "community.html#post-" + encodeURIComponent(n.postId) },
           avatar,
           el("div", { class: "inbox-text" },
             el("p", {}, el("strong", { text: n.author }), n.onMyPost ? " replied to your post " : " also replied on ", el("em", { text: n.postTitle })),

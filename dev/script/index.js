@@ -1,6 +1,12 @@
 // Home page behavior (header/footer live in site.js)
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   console.log("Welcome to Developers Online Community!");
+
+  try {
+    await DevKitData.ready;
+  } catch {
+    return; // site.js shows the error banner
+  }
 
   // ===============================
   // Live stats
@@ -35,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelector(".member-count").textContent =
     members > 0
-      ? `${members} member${members === 1 ? "" : "s"} registered on this device.`
+      ? `${members} member${members === 1 ? "" : "s"} ${DevKitAuth.mode === "cloud" ? (members === 1 ? "has" : "have") + " joined so far" : "registered on this device"}.`
       : "Be the first to join — register in under a minute.";
 
   // ===============================

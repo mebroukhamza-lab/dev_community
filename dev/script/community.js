@@ -1,14 +1,25 @@
 // Community board: list, filter, post, like, reply.
 // All user text is inserted with textContent (via DevKitUI.el), never innerHTML.
-document.addEventListener("DOMContentLoaded", () => {
-  const { el, initials, color, timeAgo, authorLink } = DevKitUI;
-  const session = DevKitAuth.current();
+document.addEventListener("DOMContentLoaded", async () => {
+  const { el, initials, color, timeAgo, authorLink, act } = DevKitUI;
 
   const list = document.getElementById("posts");
   const filterList = document.getElementById("filter-list");
   const search = document.getElementById("post-search");
   const sort = document.getElementById("sort");
+  const composer = document.getElementById("composer");
+  const topicSelect = document.getElementById("post-topic");
+  const composerMsg = document.getElementById("composer-message");
 
+  list.append(el("p", { class: "muted", text: "Loading posts…" }));
+  try {
+    await DevKitData.ready;
+  } catch {
+    list.replaceChildren();
+    return;
+  }
+
+  const session = DevKitAuth.current();
   const params = new URLSearchParams(location.search);
   let activeTopic = DevKitPosts.TOPICS.includes(params.get("topic")) ? params.get("topic") : "All";
   const openReplies = new Set();
@@ -16,30 +27,28 @@ document.addEventListener("DOMContentLoaded", () => {
   // ===============================
   // Composer
   // ===============================
-  const composer = document.getElementById("composer");
-  const topicSelect = document.getElementById("post-topic");
-  const composerMsg = document.getElementById("composer-message");
-
   DevKitPosts.TOPICS.forEach((t) => topicSelect.append(el("option", { value: t, text: t })));
   if (activeTopic !== "All") topicSelect.value = activeTopic;
 
   composer.addEventListener("submit", (event) => {
     event.preventDefault();
-    const title = composer.elements.title.value.trim();
-    const body = composer.elements.body.value.trim();
-    if (!title || !body) {
-      composerMsg.textContent = "Please write a title and a message.";
-      return;
-    }
-    try {
-      DevKitPosts.create({ topic: topicSelect.value, title, body });
+    const button = composer.querySelector("button[type=submit]");
+    composerMsg.textContent = "";
+    act(button, async () => {
+      try {
+        await DevKitPosts.create({
+          topic: topicSelect.value,
+          title: composer.elements.title.value,
+          body: composer.elements.body.value,
+        });
+      } catch (err) {
+        composerMsg.textContent = err.message;
+        return;
+      }
       composer.reset();
       topicSelect.value = activeTopic !== "All" ? activeTopic : "General";
-      composerMsg.textContent = "";
       render();
-    } catch (err) {
-      composerMsg.textContent = err.message;
-    }
+    });
   });
 
   // ===============================
@@ -78,14 +87,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderPost(post) {
-    const liked = session && post.likes.includes(session.email);
-    const mine = session && post.authorEmail === session.email;
+    const liked = session && post.likes.includes(session.id);
+    const mine = session && post.authorId === session.id;
 
     const head = el(
       "div",
       { class: "post-head" },
       avatar(post.author),
-      el("div", { class: "post-meta" }, el("strong", {}, authorLink(post.author, post.authorEmail)), el("span", { text: timeAgo(post.created) })),
+      el("div", { class: "post-meta" }, el("strong", {}, authorLink(post.author, post.authorId)), el("span", { text: timeAgo(post.created) })),
       el("span", { class: "tag", text: post.topic })
     );
 
@@ -97,8 +106,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     likeBtn.addEventListener("click", () => {
       if (!session) return (location.href = "login.html");
-      DevKitPosts.toggleLike(post.id);
-      render();
+      act(likeBtn, async () => {
+        await DevKitPosts.toggleLike(post.id);
+        render();
+      });
     });
 
     const replyBtn = el("button", {
@@ -118,10 +129,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mine) {
       const del = el("button", { type: "button", class: "action danger", text: "Delete" });
       del.addEventListener("click", () => {
-        if (confirm("Delete this post and its replies?")) {
-          DevKitPosts.remove(post.id);
+        if (!confirm("Delete this post and its replies?")) return;
+        act(del, async () => {
+          await DevKitPosts.remove(post.id);
           render();
-        }
+        });
       });
       actions.append(del);
     }
@@ -151,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
           el(
             "div",
             { class: "reply-content" },
-            el("strong", {}, authorLink(r.author, r.authorEmail)),
+            el("strong", {}, authorLink(r.author, r.authorId)),
             el("span", { text: timeAgo(r.created) }),
             el("p", { text: r.body })
           )
@@ -166,8 +178,10 @@ document.addEventListener("DOMContentLoaded", () => {
       form.addEventListener("submit", (event) => {
         event.preventDefault();
         if (!textarea.value.trim()) return;
-        DevKitPosts.reply(post.id, textarea.value);
-        render();
+        act(send, async () => {
+          await DevKitPosts.reply(post.id, textarea.value);
+          render();
+        });
       });
       box.append(form);
     } else {
@@ -183,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderFilters(all);
 
     const q = search.value.trim().toLowerCase();
-    let posts = all.filter(
+    const posts = all.filter(
       (p) =>
         (activeTopic === "All" || p.topic === activeTopic) &&
         (!q || (p.title + " " + p.body + " " + p.author).toLowerCase().includes(q))
@@ -214,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
   sort.addEventListener("change", render);
 
   // Links like community.html#post-abc open that post with its replies
-  const target = location.hash.startsWith("#post-") ? location.hash.slice(6) : null;
+  const target = location.hash.startsWith("#post-") ? decodeURIComponent(location.hash.slice(6)) : null;
   if (target) openReplies.add(target);
   render();
   if (target) {

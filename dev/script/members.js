@@ -1,12 +1,23 @@
 // Member directory. Shows public profile data only (never email or password).
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const { el, initials, color } = DevKitUI;
-  const session = DevKitAuth.current();
-  const members = DevKitAuth.members();
-
   const grid = document.getElementById("members");
   const search = document.getElementById("member-search");
   const roleFilter = document.getElementById("role-filter");
+  const notice = document.getElementById("storage-notice");
+
+  grid.append(el("p", { class: "muted", text: "Loading members…" }));
+  try {
+    await DevKitData.ready;
+  } catch {
+    grid.replaceChildren();
+    return;
+  }
+
+  if (notice) notice.hidden = DevKitAuth.mode === "cloud";
+
+  const session = DevKitAuth.current();
+  const members = DevKitAuth.members();
 
   [...new Set(members.map((m) => m.role).filter(Boolean))].sort().forEach((role) => {
     roleFilter.append(el("option", { value: role, text: role }));
@@ -17,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const avatar = el("span", { class: "avatar large", "aria-hidden": "true", text: initials(m.firstName, m.lastName) });
     avatar.style.background = color(name);
 
-    const posts = DevKitPosts.countBy(m.email);
+    const posts = DevKitPosts.countBy(m.id);
     const since = new Date(m.joined).toLocaleDateString(undefined, { month: "long", year: "numeric" });
 
     const c = el(
@@ -31,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (m.skills && m.skills.length) {
       c.append(el("div", { class: "chips" }, ...m.skills.slice(0, 4).map((s) => el("span", { class: "chip", text: s }))));
     }
-    if (session && session.email === m.email) c.append(el("span", { class: "you", text: "you" }));
+    if (session && session.id === m.id) c.append(el("span", { class: "you", text: "you" }));
     return c;
   }
 
@@ -45,15 +56,11 @@ document.addEventListener("DOMContentLoaded", () => {
     grid.replaceChildren();
     if (shown.length === 0) {
       const empty = el("div", { class: "empty" }, el("strong", { text: members.length ? "No member matches." : "No members yet." }));
-      if (!members.length) {
-        empty.append("Be the first one: ", el("a", { href: "register.html", text: "create your account" }), ".");
-      }
+      if (!members.length) empty.append("Be the first one: ", el("a", { href: "register.html", text: "create your account" }), ".");
       grid.append(empty);
       return;
     }
-    const wrap = el("div", { class: "member-grid" });
-    shown.forEach((m) => wrap.append(card(m)));
-    grid.append(wrap);
+    grid.append(el("div", { class: "member-grid" }, ...shown.map(card)));
   }
 
   search.addEventListener("input", render);

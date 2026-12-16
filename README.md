@@ -4,7 +4,7 @@ A static website for a developer community: learning paths for each area of web 
 
 **Live site:** https://mebroukhamza-lab.github.io/dev_community/
 
-No framework and no build step: plain HTML, CSS and JavaScript.
+No framework and no build step: plain HTML, CSS and JavaScript, with an optional [Supabase](https://supabase.com) back-end so all members share the same data.
 
 ## Pages
 
@@ -39,33 +39,42 @@ Opening `dev/structure/index.html` directly also works in most browsers.
 ## Project layout
 
 ```
+supabase/        schema.sql (database + security rules), SETUP.md
 index.html       redirect to the home page (for GitHub Pages)
 404.html         not-found page (for GitHub Pages)
 dev/
   structure/     HTML pages
   style/         style.css (home, community, members), topic.css, login.css, register.css
-  script/        auth.js     accounts and session
-                 posts.js    community board data and inbox
-                 projects.js project showcase data
+  script/        config.js   back-end settings (Supabase URL + public key)
+                 data.js     data layer: accounts, posts, projects, inbox (cloud or demo)
                  site.js     shared header/footer behavior and UI helpers
                  one script per page: index, community, projects-page, members,
                  profile, notifications, login, register
   media/         logo and illustrations (SVG, made for this project)
 ```
 
-## About the data
+## Back-end
 
-There is no server yet. Accounts (`auth.js`), board posts (`posts.js`) and projects (`projects.js`) are saved in the browser's `localStorage`:
+The site has two modes, chosen by [`dev/script/config.js`](dev/script/config.js):
 
-- data only exists in the browser where it was created, and clearing site data erases it, so visitors on different computers don't see each other's posts yet;
-- links in profiles and projects must be `http(s)`, and all user text is displayed as plain text (no HTML injection);
-- passwords are stored as SHA-256 hashes, not plain text, but this is a demo and **not real security**;
-- the CV upload checks the file (PDF/Word, max 5 MB) but does not send it anywhere yet.
+| Mode | When | Where data lives |
+| --- | --- | --- |
+| **Cloud** | `supabaseUrl` and `supabaseAnonKey` are filled | A shared Supabase (Postgres) database: every visitor sees the same members, posts and projects |
+| **Demo** | both values are empty | Each visitor's own browser (`localStorage`): nothing is shared |
 
-When a back-end is added, replace the functions in `auth.js`, `posts.js` and `projects.js` with API calls. The pages call only those functions, so they won't need to change.
+To switch to cloud mode, follow [`supabase/SETUP.md`](supabase/SETUP.md): create a free Supabase project, run [`supabase/schema.sql`](supabase/schema.sql), paste two public values into `config.js`.
+
+How it is built:
+
+- `dev/script/data.js` is the only file that talks to storage. It loads everything once, so pages read data instantly, and every change is saved to the back-end before the page updates.
+- Members are identified by an id. Emails are never part of public data.
+- Security lives in the database (row level security and column permissions in `schema.sql`): members can only write as themselves and only delete their own content, whatever a modified page tries to send.
+- Every user text is displayed as plain text (no HTML injection), and links must be `http(s)`.
+- In demo mode, passwords are stored as SHA-256 hashes; this is a demo, **not real security**. In cloud mode, Supabase Auth handles passwords.
+- The CV upload checks the file (PDF/Word, max 5 MB) but does not send it anywhere yet.
 
 ## Roadmap
 
-- Back-end (for example Node.js + Express, or a hosted service like Supabase or Firebase) so all visitors share the same accounts, posts and projects
-- Online CV upload
+- Online CV upload (Supabase Storage)
+- Live updates: new posts appear without reloading (Supabase Realtime)
 - Mentoring: pair beginners with experienced members

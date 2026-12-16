@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const password = document.getElementById("password");
   const confirmation = document.getElementById("confirmation");
   const message = document.getElementById("form-message");
+  const submit = form.querySelector("input[type=submit]");
 
   function show(text, ok) {
     message.textContent = text;
@@ -12,9 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Live check that both passwords match
   function checkMatch() {
     confirmation.setCustomValidity(
-      confirmation.value && confirmation.value !== password.value
-        ? "Passwords do not match."
-        : ""
+      confirmation.value && confirmation.value !== password.value ? "Passwords do not match." : ""
     );
   }
   password.addEventListener("input", checkMatch);
@@ -31,23 +30,34 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!form.reportValidity()) return;
 
     const data = new FormData(form);
+    submit.disabled = true;
+    show("Creating your account…", true);
     try {
-      await DevKitAuth.register({
-        lastName: data.get("lastName").trim(),
-        firstName: data.get("firstName").trim(),
+      const result = await DevKitAuth.register({
+        lastName: data.get("lastName"),
+        firstName: data.get("firstName"),
         gender: data.get("gender") || "",
         age: data.get("age") || "",
         date: data.get("date") || "",
-        role: form.role.options[form.role.selectedIndex].text,
+        role: form.elements.role.options[form.elements.role.selectedIndex].text,
         email: data.get("email"),
         password: password.value,
       });
-      show("Welcome aboard! Redirecting you to log in…", true);
-      setTimeout(() => {
-        window.location.href = "login.html?registered=1";
-      }, 1200);
+
+      if (result.needsConfirmation) {
+        form.reset();
+        show("Almost there! We sent you an email: click the link inside to confirm your account, then log in.", true);
+      } else if (result.loggedIn) {
+        show("Welcome aboard! Taking you to the community…", true);
+        setTimeout(() => (window.location.href = "index.html"), 1000);
+      } else {
+        show("Welcome aboard! Redirecting you to log in…", true);
+        setTimeout(() => (window.location.href = "login.html?registered=1"), 1200);
+      }
     } catch (err) {
       show(err.message, false);
+    } finally {
+      submit.disabled = false;
     }
   });
 });

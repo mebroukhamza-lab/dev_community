@@ -1203,3 +1203,10 @@ main {
   .profile-edit { position: static; }
   .inbox-item { flex-wrap: wrap; }
 }
+
+/* ---------- Back-end states ---------- */
+
+.banner-error { border-left-color: var(--accent-red); color: var(--text-hi); }
+.banner-info { border-left-color: var(--accent-mint); }
+
+button:disabled, input[type="submit"]:disabled { opacity: 0.55; cursor: progress; }

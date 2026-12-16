@@ -199,3 +199,28 @@ body {
   .topic-top, .topic-main { padding-left: var(--space-4); padding-right: var(--space-4); }
   .topic-nav { flex-direction: column; text-align: center; }
 }
+
+.topic-top { gap: var(--space-5); }
+.topic-top .back { margin-right: auto; }
+
+.discuss {
+  display: inline-block;
+  margin-top: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-mint);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(99, 230, 190, 0.5);
+}
+
+.discuss:hover { border-bottom-style: solid; }
+
+.topic-art {
+  margin: 0;
+  padding: var(--space-5);
+  background: var(--bg-panel);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+}
+
+.topic-art img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }

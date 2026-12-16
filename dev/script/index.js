@@ -1,30 +1,17 @@
-// Wait until the page is fully loaded
+// Home page behavior (header/footer live in site.js)
 document.addEventListener("DOMContentLoaded", () => {
-  // ===============================
-  // Welcome message
-  // ===============================
   console.log("Welcome to Developers Online Community!");
 
   // ===============================
-  // Logged-in member vs guest
+  // Live stats
   // ===============================
-  const session = DevKitAuth.current();
-  if (session) {
-    document.querySelectorAll(".guest-only").forEach((el) => (el.hidden = true));
-    document.querySelectorAll(".member-only").forEach((el) => (el.hidden = false));
-    document.querySelector(".member-name").textContent = `Hi, ${session.firstName}`;
-  }
+  const members = DevKitAuth.memberCount();
+  document.getElementById("stat-members").textContent = members;
+  document.getElementById("stat-posts").textContent = DevKitPosts.all().length;
 
-  document.getElementById("logout").addEventListener("click", (event) => {
-    event.preventDefault();
-    DevKitAuth.logout();
-    window.location.reload();
-  });
-
-  const count = DevKitAuth.memberCount();
   document.querySelector(".member-count").textContent =
-    count > 0
-      ? `${count} member${count === 1 ? "" : "s"} registered on this device.`
+    members > 0
+      ? `${members} member${members === 1 ? "" : "s"} registered on this device.`
       : "Be the first to join — register in under a minute.";
 
   // ===============================
@@ -40,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     cards.forEach((card) => {
       const match = card.textContent.toLowerCase().includes(value);
-      card.style.display = match ? "" : "none";
+      card.hidden = !match;
       if (match) shown++;
     });
 
@@ -50,8 +37,40 @@ document.addEventListener("DOMContentLoaded", () => {
   // Pressing Enter opens the first matching topic
   search.addEventListener("keydown", (event) => {
     if (event.key !== "Enter") return;
-    const first = [...cards].find((card) => card.style.display !== "none");
+    const first = [...cards].find((card) => !card.hidden);
     if (first) window.location.href = first.querySelector("a").href;
+  });
+
+  // ===============================
+  // Challenge of the day
+  // ===============================
+  const CHALLENGES = [
+    { title: "Reverse a string", level: "easy", text: "Write a function that returns a string reversed, without using the built-in reverse(). Bonus: do it in one line." },
+    { title: "FizzBuzz, your way", level: "easy", text: "Print 1 to 100. Multiples of 3 print Fizz, of 5 print Buzz, of both print FizzBuzz. Now make it work for any pair of numbers." },
+    { title: "Palindrome check", level: "easy", text: "Return true if a sentence reads the same both ways, ignoring spaces, punctuation and case: \"Was it a car or a cat I saw?\"" },
+    { title: "Count the vowels", level: "easy", text: "Given a text, return how many times each vowel appears, as an object like { a: 3, e: 1, ... }." },
+    { title: "Responsive card", level: "front-end", text: "Build a profile card in HTML and CSS that shows side by side on desktop and stacked on a phone. No framework allowed." },
+    { title: "Two sum", level: "medium", text: "Given an array of numbers and a target, return the indexes of the two numbers that add up to the target. Can you do it in one pass?" },
+    { title: "Valid brackets", level: "medium", text: "Check whether a string of brackets like \"({[]})\" is balanced. Hint: think about a stack." },
+    { title: "Mini REST API", level: "back-end", text: "Create a small server with routes to list, add and delete todos. Use Node.js + Express or any language you like." },
+    { title: "SQL: top members", level: "data base", text: "Given tables members(id, name) and posts(id, member_id), write a query that returns the 3 members with the most posts." },
+    { title: "Debounce", level: "medium", text: "Write debounce(fn, ms): it returns a function that only calls fn after ms milliseconds without a new call. Use it on a search box." },
+  ];
+
+  const dayIndex = Math.floor(Date.now() / 86400000) % CHALLENGES.length;
+  let current = dayIndex;
+
+  function showChallenge(i) {
+    const c = CHALLENGES[i];
+    document.querySelector(".challenge-title").textContent = c.title;
+    document.querySelector(".challenge-text").textContent = c.text;
+    document.querySelector(".challenge-level").textContent = c.level;
+  }
+
+  showChallenge(current);
+  document.getElementById("next-challenge").addEventListener("click", () => {
+    current = (current + 1) % CHALLENGES.length;
+    showChallenge(current);
   });
 
   // ===============================
@@ -71,25 +90,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     alert(
       `CV selected: ${file.name}\n` +
-        "Uploads are not online yet — please send it to us with the Contact us link."
+        "Uploads are not online yet — please send it to us with the Contact link."
     );
   });
-
-  // ===============================
-  // Navigation effect
-  // ===============================
-  const navItems = document.querySelectorAll(".nav-links li");
-
-  navItems.forEach((item) => {
-    item.addEventListener("click", () => {
-      navItems.forEach((li) => li.classList.remove("active"));
-      item.classList.add("active");
-    });
-  });
-
-  // ===============================
-  // Footer year
-  // ===============================
-  const footer = document.querySelector(".site-footer h3");
-  footer.innerHTML = `Coders Online Community &copy; ${new Date().getFullYear()}`;
 });

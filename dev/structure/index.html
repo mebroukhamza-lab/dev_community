@@ -3,76 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Developers online community - Dev Kit</title>
-   <link rel="stylesheet" href="../style/style.css">
-   <script src="../script/auth.js" defer></script>
-   <script src="../script/index.js" defer></script>
+    <title>Dev Kit - Developers online community</title>
+    <meta name="description" content="Dev Kit is an online community where developers learn front-end, back-end, databases and full stack, practice problem solving and build together.">
+    <link rel="icon" href="../media/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../style/style.css">
+    <script src="../script/auth.js" defer></script>
+    <script src="../script/posts.js" defer></script>
+    <script src="../script/site.js" defer></script>
+    <script src="../script/index.js" defer></script>
 </head>
 <body>
 <div class="page">
-        
+
     <header class="site-header">
-             <h3 class="logo"> Developers online community <span class="cursor"> _ </span> Dev Kit </h3>
-        
-        <div class="search-bar">
-             <input type="search" id="search" placeholder="search">
-        </div>     
-            
-        <nav class="nav-links">
+        <a href="index.html" class="logo" aria-label="Dev Kit home">
+            <img src="../media/logo.svg" alt="" width="34" height="34">
+            <span class="logo-text"><span>Dev Kit<span class="cursor">_</span></span><small class="logo-sub">Developers online community</small></span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">menu</button>
+
+        <nav class="nav-links" id="main-nav" aria-label="Main">
            <ul>
-                <li> <a href="index.html"> Home </a></li>
-                <li> <a href="#about"> About </a></li>
-                <li> <a href="#topics"> Services </a></li>
-                <li class="guest-only"> <a href="register.html" title="join us"> Register </a></li>
-                <li class="guest-only"><a href="login.html" title="welcome back"> Log in </a> </li>
-                <li class="member-only" hidden> <span class="member-name"></span> </li>
-                <li class="member-only" hidden> <a href="#" id="logout"> Log out </a></li>
-                <li> <a href="mailto:mebroukhamza.works@gmail.com"> Contact us </a> </li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#topics">Topics</a></li>
+                <li><a href="community.html">Community</a></li>
+                <li><a href="members.html">Members</a></li>
+                <li><a href="mailto:mebroukhamza.works@gmail.com">Contact</a></li>
+                <li class="guest-only"><a href="register.html" class="nav-cta">Join</a></li>
+                <li class="guest-only"><a href="login.html">Log in</a></li>
+                <li class="member-only" hidden><span class="member-name"></span></li>
+                <li class="member-only" hidden><a href="#" id="logout">Log out</a></li>
             </ul>
-        </nav>                               
-       
+        </nav>
     </header>
-        
-       
 
     <main>
-           
-        <nav class="resource-links">
-            <a href="https://elzero.org/" target="_blank" title="elzero"> Arab dev courses</a>
-            <a href="https://www.youtube.com/@BroCodez" target="_blank" title="english"> Bro code</a> 
-            <a href="https://www.w3schools.com/" target="_blank" title="cours et apps"> WW3 School</a>
-            <a href="https://leetcode.com/" target="_blank" title="problem solving"> Leet Code</a>
-            <a href="https://www.hackerrank.com/" target="_blank" title="problem solving">Hacker Rank</a>
-            <a href="https://www.topcoder.com/" target="_blank" title="problem solving">Top Coder </a>
-            <a href="https://www.codewars.com/" target="_blank" title="problem solving">Code Wars</a>
-        </nav>
-           
-            
-        <section class="topic-grid" id="topics">
-       
-            <section class="topic-card"> <a href="front.html">Front end</a> </section>
-            <section class="topic-card"><a href="back.html">Back end</a>  </section>
-            <section class="topic-card"><a href="data.html">Data Base</a> </section>
-            <section class="topic-card"> <a href="full.html">Full stack</a> </section> <p class="no-results" hidden>No topic matches your search.</p> <hr>
-        
-        </section>
-            
-        
-        <section class="showcase">
 
-        <figure class="showcase-figure">
-                <img src="https://cdn.seeklearning.com.au/media/images/career-guide/module/software-developer-module.jpg" width="200" height="100" loading="lazy">
-                <figcaption> CODE WITH US</figcaption>
-        </figure>         
-               
-        <div class="upload-collab">
-                <label for="collab"> We recruit, Upload you CV!</label>
-                <input type="file" id="collab"> 
-        </div>
-        
+        <section class="hero">
+            <div class="hero-text">
+                <p class="eyebrow">developers online community</p>
+                <h1>Learn, build and grow <span class="accent">with other developers.</span></h1>
+                <p class="hero-lead">Pick a learning path, practice every day and ask questions on the community board. From your first line of HTML to your first full-stack app, you are not coding alone.</p>
+                <div class="hero-actions">
+                    <a href="register.html" class="btn btn-primary guest-only">Join for free</a>
+                    <a href="community.html" class="btn btn-ghost">Visit the community</a>
+                </div>
+                <ul class="stats">
+                    <li><strong>4</strong><span>learning paths</span></li>
+                    <li><strong id="stat-members">0</strong><span>members</span></li>
+                    <li><strong id="stat-posts">0</strong><span>discussions</span></li>
+                </ul>
+            </div>
+            <img class="hero-art" src="../media/hero.svg" alt="A code editor with community members chatting around it" width="560" height="420">
         </section>
 
+        <section>
+            <h2 class="section-title">Learn &amp; practice</h2>
+            <nav class="resource-links" aria-label="Learning resources">
+                <a href="https://elzero.org/" target="_blank" rel="noopener" title="elzero">Arab dev courses</a>
+                <a href="https://www.youtube.com/@BroCodez" target="_blank" rel="noopener" title="english">Bro code</a>
+                <a href="https://www.w3schools.com/" target="_blank" rel="noopener" title="cours et apps">W3Schools</a>
+                <a href="https://leetcode.com/" target="_blank" rel="noopener" title="problem solving">LeetCode</a>
+                <a href="https://www.hackerrank.com/" target="_blank" rel="noopener" title="problem solving">HackerRank</a>
+                <a href="https://www.topcoder.com/" target="_blank" rel="noopener" title="problem solving">Topcoder</a>
+                <a href="https://www.codewars.com/" target="_blank" rel="noopener" title="problem solving">Codewars</a>
+            </nav>
+        </section>
 
+        <section id="topics">
+            <div class="section-head">
+                <h2 class="section-title">Learning paths</h2>
+                <div class="search-bar">
+                    <input type="search" id="search" placeholder="search topics" aria-label="Search topics">
+                </div>
+            </div>
+            <div class="topic-grid">
+                <article class="topic-card">
+                    <img src="../media/front.svg" alt="" width="320" height="200" loading="lazy">
+                    <a href="front.html">Front end</a>
+                    <p>HTML, CSS, JavaScript: everything users see and click.</p>
+                </article>
+                <article class="topic-card">
+                    <img src="../media/back.svg" alt="" width="320" height="200" loading="lazy">
+                    <a href="back.html">Back end</a>
+                    <p>Servers, APIs and logic: the engine behind the site.</p>
+                </article>
+                <article class="topic-card">
+                    <img src="../media/data.svg" alt="" width="320" height="200" loading="lazy">
+                    <a href="data.html">Data Base</a>
+                    <p>SQL and NoSQL: storing data safely and fast.</p>
+                </article>
+                <article class="topic-card">
+                    <img src="../media/full.svg" alt="" width="320" height="200" loading="lazy">
+                    <a href="full.html">Full stack</a>
+                    <p>All the layers together: ship complete apps.</p>
+                </article>
+                <p class="no-results" hidden>No topic matches your search.</p>
+            </div>
+        </section>
+
+        <section class="challenge" aria-labelledby="challenge-title">
+            <div>
+                <p class="eyebrow">challenge of the day</p>
+                <h2 id="challenge-title" class="challenge-title"></h2>
+                <p class="challenge-text"></p>
+                <span class="challenge-level"></span>
+            </div>
+            <div class="challenge-actions">
+                <a href="community.html" class="btn btn-primary">Share your solution</a>
+                <button type="button" class="btn btn-ghost" id="next-challenge">Another one</button>
+            </div>
+        </section>
 
         <section class="steps" id="how">
             <h2 class="section-title">How it works</h2>
@@ -90,54 +132,101 @@
                 <li class="step">
                     <span class="step-num">03</span>
                     <h3>Practice</h3>
-                    <p>Sharpen your problem solving on LeetCode, HackerRank, Codewars and Topcoder, one challenge a day.</p>
+                    <p>Solve the challenge of the day, then sharpen your skills on LeetCode, HackerRank, Codewars and Topcoder.</p>
                 </li>
                 <li class="step">
                     <span class="step-num">04</span>
                     <h3>Build together</h3>
-                    <p>Share your projects, send us your CV and team up with other members on real work.</p>
+                    <p>Ask and answer on the community board, share your projects and team up with other members.</p>
                 </li>
             </ol>
         </section>
 
-          <section class="about" id="about">
-            <h2>About Dev Kit</h2>
-            <p>Dev Kit is an online community for developers at every level, from students writing their first line of HTML to professionals shipping full-stack apps. Pick a topic, follow the learning links, practice on the problem-solving sites above, and grow with other coders.</p>
-            <p class="member-count"></p>
-          </section>
+        <section class="showcase">
+            <figure class="showcase-figure">
+                <img src="../media/team.svg" alt="Four developers connected around a shared project" width="600" height="400" loading="lazy">
+                <figcaption>Code with us</figcaption>
+            </figure>
 
-          <section class="roadmap">
+            <div class="upload-collab">
+                <h2>We recruit!</h2>
+                <p>Looking for front-end, back-end and full-stack developers who want to build real projects with the community.</p>
+                <label for="collab">Upload your CV (PDF or Word, max 5 MB)</label>
+                <input type="file" id="collab" accept=".pdf,.doc,.docx">
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <h2>About Dev Kit</h2>
+            <p>Dev Kit is an online community for developers at every level, from students writing their first line of HTML to professionals shipping full-stack apps. Pick a topic, follow the learning links, practice on the problem-solving sites, and grow with other coders.</p>
+            <p class="member-count"></p>
+        </section>
+
+        <section class="roadmap">
             <h2 class="section-title">Roadmap</h2>
             <div class="timeline">
-              <div class="milestone">
-                <aside class="year-badge"> 2026 </aside>
-                <ul>
-                  <li>Launch of the community site</li>
-                  <li>Four learning paths with curated resources</li>
-                  <li>Member registration and log in</li>
-                </ul>
-              </div>
-              <div class="milestone">
-                <aside class="year-badge"> 2027 </aside>
-                <ul>
-                  <li>Real back-end and database for accounts</li>
-                  <li>Member profiles and project showcase</li>
-                  <li>Online CV upload for recruiting</li>
-                </ul>
-              </div>
+                <div class="milestone">
+                    <span class="year-badge">2026</span>
+                    <ul>
+                        <li>Launch of the community site</li>
+                        <li>Four learning paths with curated resources</li>
+                        <li>Accounts, discussion board and member directory</li>
+                    </ul>
+                </div>
+                <div class="milestone">
+                    <span class="year-badge">2027</span>
+                    <ul>
+                        <li>Real back-end and database for accounts and posts</li>
+                        <li>Member profiles and project showcase</li>
+                        <li>Online CV upload for recruiting</li>
+                    </ul>
+                </div>
             </div>
-          </section>
+        </section>
 
-          <section class="cta guest-only">
+        <section class="cta guest-only">
             <h2>Ready to code with us?</h2>
             <p>Join developers learning and building together. It's free.</p>
-            <a href="register.html" class="cta-button">Create your account</a>
-          </section>
-        </main>
+            <a href="register.html" class="btn btn-primary">Create your account</a>
+        </section>
+    </main>
 
-        <footer class="site-footer"> <h3> Coders Online Community &copy; </h3> 
-            
-        </footer>
-    </div>
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><img src="../media/logo.svg" alt="" width="28" height="28"><span class="logo-text">Dev Kit</span></a>
+                <p>An online community where developers learn, build and grow together.</p>
+            </div>
+            <div>
+                <h4>Learn</h4>
+                <ul>
+                    <li><a href="front.html">Front-End</a></li>
+                    <li><a href="back.html">Back-End</a></li>
+                    <li><a href="data.html">Data Base</a></li>
+                    <li><a href="full.html">Full Stack</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Community</h4>
+                <ul>
+                    <li><a href="community.html">Discussion board</a></li>
+                    <li><a href="members.html">Members</a></li>
+                    <li><a href="register.html">Join</a></li>
+                    <li><a href="mailto:mebroukhamza.works@gmail.com">Contact us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Practice</h4>
+                <ul>
+                    <li><a href="https://leetcode.com/" target="_blank" rel="noopener">LeetCode</a></li>
+                    <li><a href="https://www.hackerrank.com/" target="_blank" rel="noopener">HackerRank</a></li>
+                    <li><a href="https://www.codewars.com/" target="_blank" rel="noopener">Codewars</a></li>
+                    <li><a href="https://www.topcoder.com/" target="_blank" rel="noopener">Topcoder</a></li>
+                </ul>
+            </div>
+        </div>
+        <h3>Coders Online Community &copy; <span class="year"></span></h3>
+    </footer>
+</div>
 </body>
 </html>

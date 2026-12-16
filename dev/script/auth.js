@@ -85,5 +85,10 @@ const DevKitAuth = (() => {
     return readUsers().length;
   }
 
-  return { register, login, current, logout, memberCount };
+  // Public profile data only: never expose the password hash
+  function members() {
+    return readUsers().map(({ passwordHash, ...profile }) => profile);
+  }
+
+  return { register, login, current, logout, memberCount, members };
 })();

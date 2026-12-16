@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Developers connected around a shared project">
+  <rect width="600" height="400" fill="#0E1117"/>
+  <g stroke="#ffffff" stroke-opacity=".04">
+    <path d="M0 50H600M0 100H600M0 150H600M0 200H600M0 250H600M0 300H600M0 350H600"/>
+    <path d="M50 0V400M100 0V400M150 0V400M200 0V400M250 0V400M300 0V400M350 0V400M400 0V400M450 0V400M500 0V400M550 0V400"/>
+  </g>
+  <g stroke="#63E6BE" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 7" fill="none">
+    <path d="M110 90 Q200 120 230 170"/><path d="M490 90 Q400 120 370 170"/><path d="M110 320 Q200 290 230 250"/><path d="M490 320 Q400 290 370 250"/>
+  </g>
+  <g transform="translate(220 140)">
+    <rect width="160" height="120" rx="14" fill="#12151C" stroke="#63E6BE" stroke-opacity=".6" stroke-width="2"/>
+    <circle cx="20" cy="18" r="4" fill="#FF5F56"/><circle cx="33" cy="18" r="4" fill="#FFBD2E"/><circle cx="46" cy="18" r="4" fill="#63E6BE"/>
+    <rect x="18" y="40" width="90" height="8" rx="4" fill="#63E6BE"/>
+    <rect x="30" y="58" width="110" height="8" rx="4" fill="#7C8798"/>
+    <rect x="30" y="76" width="70" height="8" rx="4" fill="#FFB454"/>
+    <rect x="18" y="94" width="40" height="8" rx="4" fill="#7C8798"/>
+  </g>
+  <g font-family="sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#0A0C10">
+    <circle cx="90" cy="80" r="34" fill="#63E6BE"/><text x="90" y="88">S</text>
+    <circle cx="510" cy="80" r="34" fill="#FFB454"/><text x="510" y="88">M</text>
+    <circle cx="90" cy="330" r="34" fill="#7AA2FF"/><text x="90" y="338">L</text>
+    <circle cx="510" cy="330" r="34" fill="#FF7AB6"/><text x="510" y="338">R</text>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#7C8798" text-anchor="middle">
+    <text x="90" y="134">front</text><text x="510" y="134">back</text><text x="90" y="384">data</text><text x="510" y="384">full</text>
+  </g>
+</svg>
